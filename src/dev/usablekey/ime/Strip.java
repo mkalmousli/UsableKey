@@ -6,6 +6,7 @@ import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.view.MotionEvent;
 import android.view.View;
+import dev.usablekey.settings.Prefs;
 import dev.usablekey.util.Dp;
 import dev.usablekey.view.Theme;
 
@@ -27,14 +28,25 @@ final class Strip extends View {
         p.setTextSize(Dp.f(16));
     }
 
+    private final Collapse anim = new Collapse(this);
+
     void set(String[] s, int count) {
-        sug = s; n = count;
+        sug = s;
+        if (count > 0) { n = count; if (Prefs.autoResize) anim.show(); }
+        else if (n > 0 && Prefs.autoResize) anim.hideSoon();
+        else if (!Prefs.autoResize) n = 0;
         invalidate();
+    }
+
+    /** Collapse instantly, e.g. when a new field starts. */
+    void snap() {
+        n = 0;
+        anim.snap();
     }
 
     @Override
     protected void onMeasure(int w, int h) {
-        setMeasuredDimension(MeasureSpec.getSize(w), Dp.px(38));
+        setMeasuredDimension(MeasureSpec.getSize(w), Math.round(Dp.px(38) * (Prefs.autoResize ? anim.frac() : 1)));
     }
 
     @Override

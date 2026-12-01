@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 public final class Prefs {
     public static int rowDp = 54, longMs = 300, theme = 0, cur = 0, techMode = 0;
     public static boolean haptic, sound, predict = true, autocorrect, autoCap;
-    public static boolean hints, preview, numRow;
+    public static boolean hints, preview, numRow, autoResize;
     public static String langs = "en";
 
     public static SharedPreferences sp(Context c) {
@@ -28,6 +28,7 @@ public final class Prefs {
         hints = s.getBoolean("hints", false);
         preview = s.getBoolean("preview", false);
         numRow = s.getBoolean("numRow", false);
+        autoResize = s.getBoolean("autoResize", false);
         langs = s.getString("langs", "en");
     }
 

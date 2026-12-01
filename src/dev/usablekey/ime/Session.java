@@ -55,6 +55,7 @@ public final class Session implements Host, Composer.Out, Strip.Listener, Bar.Li
         kh.mode = EditorMode.of(e);
         Layouts.tech = kh.mode.tech;
         Icons.enterKind = EditorMode.enterKind(e);
+        strip.snap();
         strip.setVisibility(Prefs.predict && kh.mode.predict ? View.VISIBLE : View.GONE);
         mods.clear();
         ui.root.setBackgroundColor(Theme.bg);

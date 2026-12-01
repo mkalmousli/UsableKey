@@ -27,6 +27,7 @@ public final class SettingsActivity extends Page {
         }));
         LinearLayout t = section("Typing");
         add(t, Widgets.toggle(this, "predict", "Suggestions", "Word bar above the keys", true));
+        add(t, Widgets.toggle(this, "autoResize", "Auto-resize word bar", "Collapse when empty (apps may re-layout)", false));
         add(t, Widgets.toggle(this, "autocorrect", "Auto-correct", "Fix typos when you hit space", false));
         add(t, Widgets.toggle(this, "autoCap", "Auto-capitalize", "Capital letter after . ! ?", false));
         add(t, Widgets.link(this, "My words", "Add or remove dictionary words", new View.OnClickListener() {

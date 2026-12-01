@@ -28,7 +28,7 @@ final class ToolIcons {
                 c.drawCircle(.4f, -.25f, .15f, p);
                 P.reset();
                 P.moveTo(-.9f, .5f); P.lineTo(-.3f, -.1f); P.lineTo(.1f, .3f); P.lineTo(.4f, .05f); P.lineTo(.9f, .5f);
-                c.drawPath(P, p);
+                Icons.drawPath(c, p, P);
                 return true;
             case 3:
                 rect(c, p, -.8f, -.85f, .8f, .85f);
@@ -88,7 +88,7 @@ final class ToolIcons {
                 if (id == Codes.REDO) c.scale(-1, 1);
                 P.reset();
                 P.moveTo(-.7f, -.1f); P.cubicTo(-.5f, -.9f, .9f, -.9f, .8f, .5f);
-                c.drawPath(P, p);
+                Icons.drawPath(c, p, P);
                 NavIcons.ln(c, p, -.7f, -.1f, -.2f, -.1f);
                 NavIcons.ln(c, p, -.7f, -.1f, -.7f, -.6f);
                 return true;

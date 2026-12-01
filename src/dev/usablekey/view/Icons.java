@@ -8,11 +8,28 @@ import android.graphics.Path;
 public final class Icons {
     public static int enterKind;   // 0 return, 1 search, 2 send, 3 next/go, 4 done
     private static final Path P = new Path();
+    private static final Path T = new Path();
+    private static final android.graphics.Matrix M = new android.graphics.Matrix();
+    private static float scale = 1;
+
+    /** Draw a unit-space path at pixel scale; scaling the canvas makes old GPU path caches render it blurry. */
+    static void drawPath(Canvas c, Paint p, Path path) {
+        float w = p.getStrokeWidth();
+        M.setScale(scale, scale);
+        path.transform(M, T);
+        c.save();
+        c.scale(1 / scale, 1 / scale);
+        p.setStrokeWidth(w * scale);
+        c.drawPath(T, p);
+        p.setStrokeWidth(w);
+        c.restore();
+    }
 
     public static boolean draw(Canvas c, int id, float cx, float cy, float s, Paint p, boolean filled) {
         c.save();
         c.translate(cx, cy);
         c.scale(s, s);
+        scale = s;
         p.setStrokeWidth(.17f);
         p.setStrokeCap(Paint.Cap.ROUND);
         p.setStrokeJoin(Paint.Join.ROUND);
@@ -28,7 +45,7 @@ public final class Icons {
         P.moveTo(v[0], v[1]);
         for (int i = 2; i < v.length; i += 2) P.lineTo(v[i], v[i + 1]);
         P.close();
-        c.drawPath(P, p);
+        drawPath(c, p, P);
     }
 
     private static boolean basic(Canvas c, int id, Paint p) {
